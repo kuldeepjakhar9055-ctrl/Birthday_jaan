@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday, My Love 🎂💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #ffe6f3;
+      --bg-soft: rgba(255, 255, 255, 0.96);
+      --accent: #ff5fa2;
+      --accent-soft: rgba(255, 111, 181, 0.15);
+      --accent-2: #ff8ad4;
+      --text: #3e1030;
+      --muted: #9b587b;
+      --card-radius: 22px;
+      --shadow-soft: 0 16px 40px rgba(255, 120, 180, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #ffe9f6, #ffd4ea 45%, #ffc2e0 100%);
+      color: var(--text);
+      min-height: 100vh;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Top music + nav bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to right, rgba(255, 214, 235, 0.96), rgba(255, 193, 228, 0.92));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 1.4rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #b0276b;
+    }
+
+    .logo span {
+      display: inline-flex;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #fff, var(--accent));
+      box-shadow: 0 0 18px rgba(255,111,181,0.9);
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #b2537e;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+      border-color: rgba(255,139,189,0.8);
+      background: rgba(255,255,255,0.9);
+    }
+
+    .music-toggle {
+      border-radius: 999px;
+      border: 1px solid rgba(255,139,189,0.9);
+      background: radial-gradient(circle at top left, #ff9ac9, #ff65a6);
+      padding: 0.35rem 0.9rem;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      white-space: nowrap;
+      color: #4b0620;
+      box-shadow: 0 10px 26px rgba(255,111,181,0.6);
+    }
+
+    .music-toggle span {
+      font-size: 0.9rem;
+    }
+
+    /* Layout */
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    section {
+      margin: 2.5rem 0;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #b0276b;
+    }
+
+    .section-title span {
+      font-size: 1.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .card {
+      margin-top: 1.1rem;
+      background: var(--bg-soft);
+      border-radius: var(--card-radius);
+      padding: 1.2rem 1.3rem;
+      border: 1px solid rgba(255,158,204,0.8);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255,210,236,0.85), transparent 60%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 1.5rem;
+      align-items: center;
+      margin-top: 1.3rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      line-height: 1.18;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, #ff5fa2, #ffb86c, #ff8ad4);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text {
+      margin-top: 0.8rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 480px;
+    }
+
+    .hero-actions {
+      margin-top: 1.3rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      border-radius: 999px;
+      border: 1px solid rgba(255,150,204,0.9);
+      padding: 0.55rem 1.2rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: transparent;
+      color: var(--text);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff5fa2, #ffb6d5);
+      border-color: transparent;
+      box-shadow: 0 14px 30px rgba(255,111,181,0.55);
+      color: #3c0017;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 18px 40px rgba(255,111,181,0.8);
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.9);
+    }
+
+    .btn-ghost:hover {
+      background: #ffe1f2;
+      transform: translateY(-1px);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      border: 1px solid rgba(255,158,204,0.9);
+      background: rgba(255,255,255,0.9);
+      font-size: 0.8rem;
+      margin-bottom: 0.6rem;
+      color: var(--muted);
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #ff8ad4;
+      box-shadow: 0 0 10px rgba(255,138,212,0.9);
+    }
+
+    .hero-image {
+      position: relative;
+      aspect-ratio: 3/4;
+      border-radius: 28px;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #ffb5d9, #ff8ad4 70%);
+      border: 1px solid rgba(255,170,214,0.9);
+      box-shadow: 0 18px 50px rgba(255,120,180,0.6);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .hero-image-inner {
+      background: rgba(255,244,250,0.9);
+      border-radius: 20px;
+      padding: 0.8rem 0.9rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border: 1px solid rgba(255,158,204,0.9);
+      width: 100%;
+    }
+
+    .hero-image-inner strong {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    /* Countdown */
+    .countdown {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .count-box {
+      min-width: 70px;
+      padding: 0.4rem 0.55rem;
+      border-radius: 16px;
+      background: #ffeaf5;
+      border: 1px solid rgba(255,158,204,0.9);
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    .count-value {
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    .count-label {
+      color: var(--muted);
+    }
+
+    /* Story timeline */
+    .timeline {
+      display: grid;
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .timeline-item {
+      padding: 0.8rem 0.9rem;
+      border-radius: 16px;
+      background: #fff3fa;
+      border: 1px solid rgba(255,158,204,0.7);
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .timeline-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #fff, #ff8ad4);
+      box-shadow: 0 0 8px rgba(255,138,212,0.9);
+      flex-shrink: 0;
+      margin-top: 0.3rem;
+    }
+
+    .timeline-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #b0276b;
+    }
+
+    .timeline-date {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Reasons grid */
+    .reasons-grid {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .reason-card {
+      background: #fff3fa;
+      border-radius: 18px;
+      padding: 0.8rem 0.85rem;
+      border: 1px solid rgba(255,158,204,0.7);
+      font-size: 0.85rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reason-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255,218,238,0.9), transparent 60%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .reason-card span {
+      position: relative;
+      z-index: 1;
+      display: block;
+    }
+
+    .reason-emoji {
+      font-size: 1.2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4/5;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff3fa;
+      border: 1px solid rgba(255,158,204,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 0.5rem;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 0.18rem 0.45rem;
+      border-radius: 999px;
+      background: #ffe7f4;
+      font-size: 0.7rem;
+      margin-top: 0.35rem;
+      border: 1px solid rgba(255,158,204,0.9);
+      color: var(--muted);
+    }
+
+    /* Letter */
+    .letter-text {
+      white-space: pre-line;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .signature {
+      margin-top: 0.9rem;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .signature span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .letter-reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .letter-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Quiz */
+    .quiz {
+      margin-top: 0.8rem;
+    }
+
+    .quiz-question {
+      font-size: 0.95rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .quiz-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(255,158,204,0.9);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      background: #fff3fa;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .quiz-btn:hover {
+      background: #ffe1f4;
+      transform: translateY(-1px);
+    }
+
+    .quiz-answer {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--accent-2);
+    }
+
+    /* Final surprise */
+    .final-card {
+      text-align: center;
+    }
+
+    .final-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 999;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 6px;
+      height: 14px;
+      border-radius: 999px;
+      background: #ff6fb5;
+      animation: fall 2.4s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translate3d(var(--x-move), 110vh, 0) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Floating flowers & hearts background */
+    .floating-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      font-size: 1.9rem;
+      opacity: 0.28;
+      animation: floatUp 12s linear infinite;
+    }
+
+    .petal:nth-child(1) { left: 5%;  animation-delay: 0s;  }
+    .petal:nth-child(2) { left: 20%; animation-delay: 3s;  }
+    .petal:nth-child(3) { left: 40%; animation-delay: 6s;  }
+    .petal:nth-child(4) { left: 60%; animation-delay: 1.5s;}
+    .petal:nth-child(5) { left: 80%; animation-delay: 4.5s;}
+    .petal:nth-child(6) { left: 90%; animation-delay: 7.5s;}
+    .petal:nth-child(7) { left: 15%; animation-delay: 2.2s;}
+    .petal:nth-child(8) { left: 70%; animation-delay: 5.4s;}
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(110vh) translateX(0);
+        opacity: 0;
+      }
+      10% { opacity: 0.35; }
+      50% { opacity: 0.4; }
+      100% {
+        transform: translateY(-10vh) translateX(-20px);
+        opacity: 0;
+      }
+    }
+
+    /* Big moving hearts around */
+    .big-heart {
+      position: fixed;
+      font-size: 3.2rem;
+      opacity: 0.4;
+      z-index: 2;
+      pointer-events: none;
+      animation: floatHeart 7s ease-in-out infinite;
+    }
+
+    .big-heart.h1 { top: 6%; left: 8%; }
+    .big-heart.h2 { top: 12%; right: 6%; animation-delay: 1.5s;}
+    .big-heart.h3 { bottom: 14%; left: 10%; animation-delay: 3s;}
+    .big-heart.h4 { bottom: 10%; right: 9%; animation-delay: 4.5s;}
+    .big-heart.h5 { top: 45%; left: 3%; animation-delay: 2.5s;}
+    .big-heart.h6 { top: 50%; right: 4%; animation-delay: 3.8s;}
+
+    @keyframes floatHeart {
+      0% { transform: translate(0,0) scale(1); }
+      50% { transform: translate(18px,-16px) scale(1.12); }
+      100% { transform: translate(0,0) scale(1); }
+    }
+
+    /* Flower border sides */
+    .border-side {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      pointer-events: none;
+      z-index: 3;
+      font-size: 1.7rem;
+      text-shadow: 0 0 6px rgba(255,170,214,0.9);
+    }
+
+    .border-left { left: 0; }
+    .border-right { right: 0; }
+
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      opacity: 0.9;
+    }
+
+    footer span {
+      color: #ff5fa2;
+    }
+
+    /* INTRO first screen */
+    .intro-full {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 1.5rem;
+      min-height: calc(100vh - 60px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .intro-card {
+      background: var(--bg-soft);
+      border-radius: 26px;
+      padding: 1.8rem 1.6rem;
+      border: 1px solid rgba(255,158,204,0.9);
+      box-shadow: 0 22px 60px rgba(255,111,181,0.4);
+      text-align: center;
+      max-width: 520px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(255,210,236,0.95), transparent 60%);
+      opacity: 1;
+      pointer-events: none;
+    }
+
+    .intro-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .intro-title {
+      font-size: 2rem;
+      margin-bottom: 0.3rem;
+      color: #b0276b;
+    }
+
+    .intro-sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .intro-note {
+      margin-top: 0.7rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 768px) {
+      .top-bar {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: center;
+      }
+
+      nav {
+        display: none;
+      }
+
+      main {
+        padding-inline: 0.75rem;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .border-side {
+        display: none;
+      }
+    }
+    /* ===== MEMORIES GALLERY – 2 PHOTOS PER ROW ===== */
+
+/* ===== FIX IMAGE CROPPING & FACE VISIBILITY ===== */
+
+/* ===== MEMORIES GALLERY – FINAL FIX ===== */
+
+.gallery-grid-big {
+  margin-top: 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+}
+
+.gallery-item-big {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255,158,204,0.9);
+  background: #fff3fa;
+  box-shadow: 0 18px 40px rgba(255,120,180,0.45);
+}
+
+.gallery-item-big img {
+  width: 100%;
+  height: auto;          /* ✅ NO CROP */
+  object-fit: contain;  /* ✅ FULL IMAGE */
+  display: block;
+  background: #fff;
+}
+
+/* Mobile height control */
+@media (max-width: 600px) {
+  .gallery-item-big img {
+    max-height: 300px;
+  }
+}
+
+/* ===== END MEMORIES GALLERY ===== */
+
+
+@media (max-width: 600px) {
+  .gallery-item-big {
+    height: 260px;
+  }
+}
+
+/* ===== END MEMORIES GALLERY ===== */
+
+  </style>
+</head>
+<body>
+  <!-- 🔐 PASSWORD SCREEN START -->
+<div id="password-screen" style="
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#ffd6ea,#ffb6d5);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+">
+  <div style="
+    background:white;
+    padding:2rem;
+    border-radius:20px;
+    text-align:center;
+    max-width:320px;
+    width:100%;
+  ">
+    <h2>💖 Private Surprise 💖</h2>
+    <p>Password daalo to open 🎁</p>
+
+    <input id="site-password" type="password" placeholder="Enter password"
+      style="width:100%; padding:10px; border-radius:10px;">
+
+    <button onclick="checkPassword()"
+      style="margin-top:10px; padding:10px 20px; border-radius:20px;">
+      Unlock 💝
+    </button>
+
+    <p id="error-msg" style="color:red;"></p>
+  </div>
+</div>
+<!-- 🔐 PASSWORD SCREEN END -->
+
+  <!-- Background music -->
+  <audio id="bg-music" src="saans2.mp3" loop preload="auto"></audio>
+
+
+  <div class="confetti" id="confetti"></div>
+
+  <!-- Floating flowers & hearts -->
+  <div class="floating-decor">
+    <span class="petal">🌸</span>
+    <span class="petal">💖</span>
+    <span class="petal">🌷</span>
+    <span class="petal">💗</span>
+    <span class="petal">🌹</span>
+    <span class="petal">💞</span>
+    <span class="petal">💖</span>
+    <span class="petal">🌺</span>
+  </div>
+
+  <!-- Big moving hearts -->
+  <div class="big-heart h1">💖</div>
+  <div class="big-heart h2">❤️</div>
+  <div class="big-heart h3">💘</div>
+  <div class="big-heart h4">💕</div>
+  <div class="big-heart h5">💗</div>
+  <div class="big-heart h6">💝</div>
+
+  <!-- Flower side borders -->
+  <div class="border-side border-left">
+    <span>🌸</span><span>🌹</span><span>🌷</span><span>💐</span><span>🌺</span><span>🌸</span>
+  </div>
+  <div class="border-side border-right">
+    <span>🌺</span><span>💐</span><span>🌷</span><span>🌹</span><span>🌸</span><span>🌺</span>
+  </div>
+
+  <div class="top-bar">
+    <div class="logo">
+      <span></span>
+      FOR MY QUEEN
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#story">Our Story</a>
+      <a href="#reasons">Why I Love You</a>
+      <a href="#gallery">Memories</a>
+      <a href="#cake">Cake & Flowers</a>
+      <a href="#letter">Letter</a>
+      <a href="#fun">Fun Quiz</a>
+      <a href="#final">Final Gift</a>
+    </nav>
+    <button class="music-toggle" id="music-toggle">
+      <span>🎵</span> <span id="music-label">Play song</span>
+    </button>
+  </div>
+
+  <!-- FIRST SCREEN: ONLY THIS VISIBLE -->
+  <section id="intro" class="intro-full">
+    <div class="intro-card">
+      <div class="intro-inner">
+        <h1 class="intro-title">Happy Birthday, Pinki Bby❤️😘 🎀</h1>
+        <p class="intro-sub">
+          <!-- GF MAIN PHOTO -->
+<img 
+  src="IMG-20221231-WA0006.jpg"
+  alt="My Love Pinki"
+  style="
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #ff8ad4;
+    box-shadow: 0 15px 40px rgba(255,111,181,0.6);
+    margin-bottom: 1rem;
+  "
+/>
+
+          Ye poori website sirf tumhare liye banayi hai.  
+          Jab tum ready ho, bas niche wale button ko tap karo  
+          aur tumhara surprise world open ho jayega. 💖
+        </p>
+        <button class="btn-primary" id="open-site-btn">
+          🎁 Tap to open your surprise
+        </button>
+        <p class="intro-note">
+          (Hint: Headphones laga lena, thoda music, thoda pyaar,  
+          aur bohot saare hearts tumhara wait kar rahe hain. 💘)
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT (INITIALLY HIDDEN) -->
+  <main id="main-content" class="hidden">
+    <!-- HERO -->
+    <section id="home">
+      <div class="card">
+        <div class="card-inner">
+          <div class="hero">
+            <div>
+              <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                Birthday Special • Just for you 💝
+              </div>
+              <h1 class="hero-title">
+                Happy Birthday, <span>Pinki Bby😘</span> 🎂
+              </h1>
+              <p class="hero-text">
+                Aaj ka din sirf tumhare naam. Yeh chhota sa website surprise sirf itna kehne ke liye hai:
+                <strong>tum meri life ka sabse beautiful part ho.</strong> Thank you for being you. 💫
+              </p>
+
+              <!-- Countdown: change date to her upcoming birthday -->
+              <div class="countdown" id="countdown"></div>
+
+              <div class="hero-actions">
+                <a href="#letter" class="btn-primary" id="open-letter-btn">
+                  💌 Open Your Love Letter
+                </a>
+                <a href="#gallery" class="btn-ghost">
+                  📷 See Our Memories
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-image">
+              <!-- Cake + flowers image -->
+             <img 
+  src="IMG-20251019-WA0011.jpg"
+  alt="My Love Pinki"
+  style="
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:1;
+  "
+>
+
+              <div class="hero-image-inner" style="
+  position:absolute;
+  bottom:10px;
+  left:50%;
+  transform:translateX(-50%);
+  max-width:90%;
+  background:rgba(0,0,0,0.35);
+">
+  <strong style="color:#ffffff; text-shadow:0 2px 6px rgba(0,0,0,0.6);">
+    Happy Birthday, my prettiest girl 💕
+  </strong>
+  <p style="color:#ffeef6; text-shadow:0 2px 6px rgba(0,0,0,0.5);">
+    Ye cake, ye flowers, ye saari vibe sirf tumhare liye.  
+    Aaj ka din tumhara hai — bas chill karo, smile karo, and let me spoil you. ✨🎂🌸
+  </p>
+</div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR STORY -->
+    <section id="story">
+      <h2 class="section-title">
+        <span>📖</span> Our Story So Far
+      </h2>
+      <p class="section-subtitle">
+        Thodi si yaadein, thoda sa flashback. Yeh sab moments mil ke humari pyaari si story banate hain.
+      </p>
+      <div class="card">
+        <div class="card-inner">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div>
+                <div class="timeline-title">The Day We Started Our Journey</div>
+                <div class="timeline-date">05 October 2022</div>
+                <div class="timeline-text">
+                  Shayad tumhe normal lag raha tha, but mere liye us din se sab kuch better ho gaya. Tumhari
+                  smile literally ne pura mood change kar diya.
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div>
+                <div class="timeline-title">Our First Official Date 💑</div>
+                
+                  Thodi si awkwardness, bohot saari khushi. Tumhare saath time aise hi nikal gaya, aur mujhe
+                  tabhi laga: "haaan, yahi hai woh." 🥹
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div>
+                <div class="timeline-title">Inside Jokes & Late Night Talks</div>
+                <div class="timeline-date">All those random days</div>
+                <div class="timeline-text">
+                  Late night calls, stupid memes, random fights & phir "sorry" + "I love you" —
+                  yahi toh humari perfect vibe hai. 💫
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div>
+                <div class="timeline-title">Today: Your Special Day 🎉</div>
+                <div class="timeline-date">Your Birthday</div>
+                <div class="timeline-text">
+                  Aaj ka din main chahta hoon tum sirf ek cheez yaad rakho:  
+                  <strong>tum deserve karti ho saari khushi, saara pyaar, aur poori duniya ki brightness.</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REASONS -->
+    <section id="reasons">
+      <h2 class="section-title">
+        <span>💗</span> 10 Reasons I Love You
+      </h2>
+      <p class="section-subtitle">
+        Sach bataun? Reasons toh hazaar hain. Par yaha sirf kuch likh raha hoon, baaki tumhari aankhon mein hai. 😌
+      </p>
+      <div class="card">
+        <div class="card-inner">
+          <div class="reasons-grid">
+            <div class="reason-card">
+              <span class="reason-emoji">😊</span>
+              <span>Your smile literally fixes my entire mood.</span>
+            </div>
+            <div class="reason-card">
+              <span class="reason-emoji">🧠</span>
+              <span>You’re smart, thoughtful, and you always push me to be better.</span>
+            </div>
+            <div class="reason-card">
+              <span class="reason-emoji">💬</span>
+              <span>The way you listen to me, even when I talk total bakwaas.</span>
+            </div>
+            <div class="reason-card">
+              <span class="reason-emoji">🤍</span>
+              <span>Your heart is so pure, kind, and soft — seriously rare.</span>
+            </div>
+            <div class="reason-card">
+              <span class="reason-emoji">🔥</span>
+              <span>You’re crazy beautiful — and still you’re so humble about it.</span>
+            </div>
+            <div class="reason-card">
+              <span class="reason-emoji">🌧️</span>
+              <span>On my worst days, you still choose me, support me, and stay.</span>
+            </div>
+            <div class="reason-card">
+              <span class="reason-emoji">🤝</span>
+              <span>We’re a team. It’s always “we’ll figure it out” with you.</span>
+            </div>
+            <div class="reason-card">
+              <span class="reason-emoji">🎧</span>
+              <span>Our random songs, reels, and jokes — only we understand that madness.</span>
+            </div>
+            <div class="reason-card">
+              <span class="reason-emoji">✨</span>
+              <span>You make simple moments feel special, even normal walks and chats.</span>
+            </div>
+            <div class="reason-card">
+              <span class="reason-emoji">♾️</span>
+              <span>Because with you, “forever” doesn’t sound scary, it sounds like home.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+  <h2 class="section-title">📸 Our Little Gallery</h2>
+  <p class="section-subtitle">
+    Yaha tumhari sabse pyari memories hain 💖
+  </p>
+
+  <div class="gallery-grid-big">
+
+    <div class="gallery-item-big">
+  <a href="Images/IMG_20251004_WA0084.jpg" target="_blank">
+    <img src="Images/IMG_20251004_WA0084.jpg" alt="Memory 1">
+  </a>
+</div>
+
+
+    <div class="gallery-item-big">
+  <a href="Images/IMG_20251004_WA0123.jpg" target="_blank">
+    <img src="Images/IMG_20251004_WA0123.jpg" alt="Memory 2">
+  </a>
+</div>
+
+    <div class="gallery-item-big">
+      <a href="Images/IMG_20251004_WA0142.jpg" target="_blank">
+        <img src="Images/IMG_20251004_WA0142.jpg" alt="Memory 3">
+      </a>
+    </div>
+
+    <div class="gallery-item-big">
+      <a href="Images/IMG_20251004_WA0148.jpg" target="_blank">
+        <img src="Images/IMG_20251004_WA0148.jpg" alt="Memory 4">
+      </a>
+    </div>
+
+   <div class="gallery-item-big">
+      <a href="Images/IMG_20251215_114046.jpg" target="_blank">
+        <img src="Images/IMG_20251215_114046.jpg" alt="Memory 5">
+      </a>
+    </div>
+
+    
+    <div class="gallery-item-big">
+      <a href="Images/IMG_20251215_114428.jpg" target="_blank">
+        <img src="Images/IMG_20251215_114428.jpg" alt="Memory 6">
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- CAKE & FLOWERS -->
+    <section id="cake">
+      <h2 class="section-title">
+        <span>🌸</span> Cake & Flowers Just For You
+      </h2>
+      <p class="section-subtitle">
+        Birthday bina cake aur flowers ke adhura hota hai.  
+        Isliye yeh wala part sirf tumhari smile ke liye design kiya hai. 🎂🌹
+      </p>
+      <div class="card">
+        <div class="card-inner" style="display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:center;">
+
+          <!-- Left: Big cake & flowers image -->
+          <div style="flex:1 1 260px; max-width:340px;">
+            <div style="border-radius:22px; overflow:hidden; border:1px solid rgba(255,158,204,0.9); box-shadow:0 18px 40px rgba(255,120,180,0.5);">
+  <img 
+    src="Cake/cake.1.jpg"
+    alt="Happy Birthday Pinki Cake"
+    style="width:100%; height:auto; display:block;"
+  >
+</div>
+
+          </div>
+
+          <!-- Right: Cute text -->
+          <div style="flex:1 1 260px; max-width:380px;">
+            <p style="font-size:0.95rem; color:var(--muted); line-height:1.6;">
+              Imagine: tum, tumhara favourite cake, cute si smile,  
+              aur main saamne baitha sirf tumhe admire kar raha hoon.  
+              <br/><br/>
+              <strong>
+                Aaj ka wish simple hai – jo bhi tum chaaho, universe uske raste khol de.
+              </strong>
+            </p>
+            <p style="margin-top:0.7rem; font-size:0.9rem;">
+              Har saal main chahta hoon:
+              <br/>• Cake aur zyada pretty ho 🧁  
+              <br/>• Flowers aur zyada fresh ho 🌹  
+              <br/>• Aur <em>tum</em> hamesha aise hi khush raho. 🤍
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LETTER -->
+    <section id="letter">
+      <h2 class="section-title">
+        <span>💌</span> A Letter Just For You
+      </h2>
+      <p class="section-subtitle">
+        Is part ko araam se padhna, bina skip kiye. Yeh sab dil se aa raha hai, tumhare liye. 💗
+      </p>
+      <div class="card">
+        <div class="card-inner">
+          <button class="btn-primary" id="reveal-letter-btn">
+            Tap to reveal the letter ✨
+          </button>
+          <div id="letter-content" class="letter-reveal hidden">
+            <p class="letter-text">
+Dear Pinki Bby😘, my love,
+
+Sabse pehle, Happy Birthday. 🎂  
+I know main roz perfect nahi hota, kabhi kabhi irritating, kabhi overthinking, kabhi overprotective too —  
+but one thing is always crystal clear: <strong>my heart chooses you. Every single day.</strong>
+
+Tumne mujhe sirf “relationship” nahi diya, tumne mujhe ek safe place diya —
+jahan main khud ho sakta hoon, bina filter, bina dikhawa.
+
+Mujhe tumhari har choti choti cheez pasand hai:
+• Tumhara “ke huyo ksm h bta?” jab main khud bhi nahi jaanta I’m not okay  
+• Tumhara gussa, jo 5 min baad melt ho jata hai, lekin baad me m gussa ho jata hu  
+• Tumhari hasi, jo literally mera favourite sound hai  
+• Aur tumhari woh aankhen, jo bina kuch bole sab keh deti hain, ab smjh jya😂
+
+Kabhi kabhi main sochta hoon ki main itna lucky kaise ho gaya  
+ki meri life ka favourite human, mera partner bhi hai. 💫
+
+Aaj ke din I just want to promise you a few things:
+• M tn kde bhi cheat koni krungo, aur same chiz tere pr bhi applied h  
+• M tumhare dreams ko utni hi seriously loonga jitna apne dreams ko  
+• Fights hongi, misunderstandings hongi, par main tumhara haath kabhi nahi chhodunga  
+• Aur har birthday pe, har year, main try karunga ki tum aur zyada loved feel karo
+
+Thank you, for staying.
+Thank you, for choosing me, even when I’m not easy to handle.
+Thank you, for just being you.
+
+Happy birthday, jaan😘❤️.  
+You deserve all the love, all the peace, and all the happiness in the world —  
+and I’ll keep trying to give you as much of that as I can. 🤍
+
+With all my love,  
+I love you Bby😘💘💝💖💗💓💞💕❤️‍🔥🥰😘💋💋❤️  
+Kuldeep (me)
+            </p>
+            <div class="signature">
+              Forever yours,  
+              Kuldeep
+              <span>(and your permanent admirer 🫶)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- EXTRA PHOTOS AFTER LETTER -->
+<section id="extra-memories">
+  <h2 class="section-title">
+    <span>💞</span> More Memories Close to My Heart
+  </h2>
+  <p class="section-subtitle">
+    Yeh kuch aur moments hain jo main hamesha apne dil ke paas rakhta hoon 🤍
+  </p>
+
+  <div class="gallery-grid-big">
+
+    <div class="gallery-item-big">
+      <a href="Photos/IMG_20230225_WA0015.jpg" target="_blank">
+        <img src="Photos/IMG_20230225_WA0015.jpg" alt="Memory 1">
+      </a>
+    </div>
+
+    <div class="gallery-item-big">
+      <a href="Photos/IMG_20230402_WA0004.jpg" target="_blank">
+        <img src="Photos/IMG_20230402_WA0004.jpg" alt="Memory 2">
+      </a>
+    </div>
+
+    <div class="gallery-item-big">
+      <a href="Photos/IMG_20230201_123413.jpg" target="_blank">
+        <img src="Photos/IMG_20230201_123413.jpg" alt="Memory 3">
+      </a>
+    </div>
+
+    <div class="gallery-item-big">
+      <a href="Photos/IMG20230203125453.jpg" target="_blank">
+        <img src="Photos/IMG20230203125453.jpg" alt="Memory 4">
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- FUN QUIZ -->
+    <section id="fun">
+      <h2 class="section-title">
+        <span>🎲</span> Tiny Fun Quiz
+      </h2>
+      <p class="section-subtitle">
+        Thoda masti bhi zaroori hai. Honest answers only, okay? 😏
+      </p>
+      <div class="card">
+        <div class="card-inner">
+          <div class="quiz">
+            <div class="quiz-question">
+              Q1. Tum mujhe kitna pyaar karti ho? (Be very honest 👀)
+            </div>
+            <div class="quiz-options">
+              <button class="quiz-btn" data-answer="correct">Zyadaaa... bohot zyada 😚</button>
+              <button class="quiz-btn" data-answer="correct">Words se bhi zyada 🤍</button>
+              <button class="quiz-btn" data-answer="correct">Utna jitna main tumse karti hoon 😌</button>
+            </div>
+            <div class="quiz-answer" id="quiz-answer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL SURPRISE -->
+    <section id="final">
+      <h2 class="section-title">
+        <span>🎁</span> Your Final Birthday Surprise
+      </h2>
+      <p class="section-subtitle">
+        Last part tak aa hi gayi ho toh, ek chhota sa extra surprise toh banta hai na. 👇
+      </p>
+      <div class="card final-card">
+        <div class="card-inner">
+          <p>
+            Jab tum yeh button press karogi, I just want you to take a deep breath,  
+            smile a little, and remember: <strong>you are so, so loved.</strong>
+          </p>
+          <button class="btn-primary" id="final-gift-btn">
+            🎉 Tap for a burst of love
+          </button>
+
+          <div id="final-secret" class="hidden" style="margin-top:0.9rem; font-size:0.95rem;">
+            <p>
+              Surprise! 🎉  
+              Yeh sirf ek website nahi hai, yeh ek chhota sa promise hai ki  
+              <strong>main hamesha tumhari life me effort karta rahunga.</strong>  
+              Har birthday, har special day… I’ll always try to make you feel this loved. 💖
+            </p>
+            <p style="margin-top:0.4rem;">
+              Ab phone side pe rakho, ek chhoti si smile do…  
+              kyunki koi hai jo tumhe honestly, dil se, bohot zyada pyaar karta hai. 🫶  
+              (Hint: jisne yeh sab banaya 😉)
+            </p>
+          </div>
+
+          <p style="margin-top:0.7rem;">
+            P.S. Real-life gift bhi hai… woh tumhe personally milne wala hai. 😉
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Made with <span>infinite love</span> just for you.  
+      <br />No template, just feelings. 💖
+    </footer>
+  </main>
+
+  <script>
+    // SMOOTH SCROLL
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const targetId = link.getAttribute('href');
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // MUSIC TOGGLE
+    const audio = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('music-toggle');
+    const musicLabel = document.getElementById('music-label');
+    let isPlaying = false;
+
+    musicToggle.addEventListener('click', () => {
+      if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+        musicLabel.textContent = 'Play song';
+      } else {
+        audio.play().then(() => {
+          isPlaying = true;
+          musicLabel.textContent = 'Pause song';
+        }).catch(() => {
+          isPlaying = false;
+        });
+      }
+    });
+
+    // CONFETTI
+    const confettiContainer = document.getElementById('confetti');
+
+    function launchConfetti() {
+      if (!confettiContainer) return;
+      confettiContainer.innerHTML = "";
+      confettiContainer.style.opacity = "1";
+
+      const colors = ["#ff6fb5", "#ffb86c", "#ff8ad4", "#ffffff"];
+
+      for (let i = 0; i < 140; i++) {
+        const piece = document.createElement('div');
+        piece.classList.add('confetti-piece');
+        const left = Math.random() * 100;
+        const delay = Math.random() * 1.2;
+        const xMove = (Math.random() * 60 - 30) + "vw";
+
+        piece.style.left = left + "vw";
+        piece.style.top = "-10vh";
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDelay = delay + "s";
+        piece.style.setProperty('--x-move', xMove);
+
+        confettiContainer.appendChild(piece);
+      }
+
+      setTimeout(() => {
+        confettiContainer.style.opacity = "0";
+      }, 2600);
+    }
+
+    // INTRO → MAIN CONTENT REVEAL (remove first screen completely)
+    const openSiteBtn = document.getElementById('open-site-btn');
+    const intro = document.getElementById('intro');
+    const mainContent = document.getElementById('main-content');
+
+    if (openSiteBtn && intro && mainContent) {
+      openSiteBtn.addEventListener('click', () => {
+        launchConfetti();
+
+        // start song when surprise opens
+        audio.play().then(() => {
+          isPlaying = true;
+          musicLabel.textContent = 'Pause song';
+        }).catch(() => {});
+
+        // main content show
+        mainContent.classList.remove('hidden');
+
+        // intro screen ko DOM se hata do – wapas kabhi nahi dikhai dega
+        intro.remove();
+
+        // scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    // COUNTDOWN – change to her real birthday
+    const countdownEl = document.getElementById('countdown');
+    const targetDate = new Date("2025-12-17T00:00:00"); // CHANGE THIS
+
+    function updateCountdown() {
+      if (!countdownEl) return;
+      const now = new Date();
+      let diff = targetDate - now;
+
+      if (isNaN(targetDate.getTime())) {
+        countdownEl.textContent = "";
+        return;
+      }
+
+      if (diff <= 0) {
+        countdownEl.innerHTML = '<span class="tag">It\'s your day today! Happy Birthday 💖</span>';
+        return;
+      }
+
+      const sec = Math.floor(diff / 1000);
+      const days = Math.floor(sec / (60 * 60 * 24));
+      const hours = Math.floor((sec % (60 * 60 * 24)) / 3600);
+      const mins = Math.floor((sec % 3600) / 60);
+      const seconds = sec % 60;
+
+      countdownEl.innerHTML = `
+        <div class="count-box">
+          <span class="count-value">${days}</span>
+          <span class="count-label">days</span>
+        </div>
+        <div class="count-box">
+          <span class="count-value">${hours}</span>
+          <span class="count-label">hours</span>
+        </div>
+        <div class="count-box">
+          <span class="count-value">${mins}</span>
+          <span class="count-label">mins</span>
+        </div>
+        <div class="count-box">
+          <span class="count-value">${seconds}</span>
+          <span class="count-label">secs</span>
+        </div>
+      `;
+    }
+
+    if (!isNaN(targetDate.getTime())) {
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    }
+
+    // LETTER REVEAL
+    const revealLetterBtn = document.getElementById('reveal-letter-btn');
+    const letterContent = document.getElementById('letter-content');
+
+    if (revealLetterBtn && letterContent) {
+      revealLetterBtn.addEventListener('click', () => {
+        letterContent.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          letterContent.classList.add('visible');
+        });
+        revealLetterBtn.style.display = 'none';
+      });
+    }
+
+    // HERO BUTTON SCROLL TO LETTER
+    const openLetterBtn = document.getElementById('open-letter-btn');
+    if (openLetterBtn) {
+      openLetterBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const letterSection = document.getElementById('letter');
+        if (letterSection) {
+          letterSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+
+    // QUIZ
+    const quizButtons = document.querySelectorAll('.quiz-btn');
+    const quizAnswerEl = document.getElementById('quiz-answer');
+
+    quizButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!quizAnswerEl) return;
+        quizAnswerEl.textContent =
+          "I knew it. Thanks for loving me this much. Ab escape nahi hai, lifetime contract sign ho gaya. 😌🫶";
+      });
+    });
+
+    // FINAL GIFT
+    const finalGiftBtn = document.getElementById('final-gift-btn');
+    if (finalGiftBtn) {
+      finalGiftBtn.addEventListener('click', () => {
+        launchConfetti();
+        const secret = document.getElementById('final-secret');
+        if (secret && secret.classList.contains('hidden')) {
+          secret.classList.remove('hidden');
+          secret.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    }
+  </script>
+  <script>
+  const CORRECT_PASSWORD = "Kp@80556821";  // 🔐 password yahan change kar sakte ho
+
+  function checkPassword() {
+    const input = document.getElementById("site-password").value;
+
+    if (input === CORRECT_PASSWORD) {
+      document.getElementById("password-screen").style.display = "none";
+    } else {
+      document.getElementById("error-msg").innerText = "Wrong password ❌";
+    }
+  }
+</script>
+
+</body>
+</html>
